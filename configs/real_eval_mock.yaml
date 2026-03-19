@@ -1,0 +1,5 @@
+adapter_type: "mock"
+steps: 20
+sleep_s: 0.0
+output_dir: "outputs/real_eval"
+seed: 1000

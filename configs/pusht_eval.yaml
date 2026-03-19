@@ -1,0 +1,18 @@
+env:
+  type: "pusht"
+  task: "PushT-v0"
+  fps: 10
+  obs_type: "pixels_agent_pos"
+  render_mode: "rgb_array"
+  observation_height: 384
+  observation_width: 384
+  visualization_height: 384
+  visualization_width: 384
+  episode_length: 300
+
+eval:
+  n_episodes: 10
+  batch_size: 10
+  use_async_envs: false
+
+seed: 1000

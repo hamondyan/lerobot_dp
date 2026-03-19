@@ -1,0 +1,35 @@
+dataset:
+  repo_id: "lerobot/metaworld"
+  root: null
+  episodes: null
+  revision: null
+  use_imagenet_stats: true
+  video_backend: "pyav"
+  streaming: false
+
+env:
+  type: "metaworld"
+  task: "medium"
+  fps: 20
+  obs_type: "pixels_agent_pos"
+  camera_name: "corner2"
+  render_mode: "rgb_array"
+  observation_height: 480
+  observation_width: 480
+
+policy:
+  type: "diffusion"
+  device: "cuda"
+  use_amp: true
+  push_to_hub: false
+  n_obs_steps: 2
+  horizon: 16
+  n_action_steps: 8
+
+batch_size: 64
+steps: 100000
+eval_freq: 10000
+save_freq: 10000
+log_freq: 100
+num_workers: 4
+seed: 1000

@@ -1,0 +1,35 @@
+dataset:
+  repo_id: "lerobot/libero"
+  root: null
+  episodes: null
+  revision: null
+  use_imagenet_stats: true
+  video_backend: "pyav"
+  streaming: false
+
+env:
+  type: "libero"
+  task: "libero_10"
+  fps: 30
+  camera_name: "agentview_image,robot0_eye_in_hand_image"
+  init_states: true
+  observation_height: 256
+  observation_width: 256
+  control_mode: "relative"
+
+policy:
+  type: "diffusion"
+  device: "cuda"
+  use_amp: true
+  push_to_hub: false
+  n_obs_steps: 2
+  horizon: 16
+  n_action_steps: 8
+
+batch_size: 32
+steps: 100000
+eval_freq: 10000
+save_freq: 10000
+log_freq: 100
+num_workers: 4
+seed: 1000
