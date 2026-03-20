@@ -28,7 +28,7 @@ from tqdm import tqdm
 from lerobot_dp.configs import parser
 from lerobot_dp.configs.train import TrainPipelineConfig
 from lerobot_dp.datasets.factory import make_dataset
-from lerobot_dp.datasets.sampler import EpisodeAwareSampler
+from lerobot_dp.datasets.sampler import EpisodeAwareSampler # policy 不能采 episode 末尾的若干帧，所以需要 special sampler。
 from lerobot_dp.datasets.utils import cycle
 from lerobot_dp.envs.factory import make_env, make_env_pre_post_processors
 from lerobot_dp.envs.validation import validate_policy_env_compatibility
@@ -129,7 +129,7 @@ def update_policy(
     return train_metrics, output_dict
 
 
-@parser.wrap()
+@parser.wrap() # 在函数执行前拦截，自动解析 CLI 参数。
 def train(cfg: TrainPipelineConfig, accelerator: Accelerator | None = None):
     """
     Main function to train a policy.

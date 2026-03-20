@@ -136,11 +136,14 @@ log/
 *.log
 *.log.*
 
+
 # Training outputs and checkpoints
 outputs/
 checkpoints/
 runs/
 wandb/
+.claude/
+.tmp/
 
 # Temporary files
 *.tmp

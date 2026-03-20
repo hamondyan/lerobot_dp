@@ -4,7 +4,7 @@ dataset:
   episodes: null
   revision: null
   use_imagenet_stats: true
-  video_backend: "pyav"
+  video_backend: "torchcodec"
   streaming: false
 
 env:

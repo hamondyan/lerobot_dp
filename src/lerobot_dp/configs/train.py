@@ -20,7 +20,7 @@ from lerobot_dp.utils.hub import HubMixin
 TRAIN_CONFIG_NAME = "train_config.json"
 
 
-@dataclass
+@dataclass # Dataclass 的每个字段自动变成可配置的 CLI 参数
 class TrainPipelineConfig(HubMixin):
     dataset: DatasetConfig
     env: envs.EnvConfig | None = None
